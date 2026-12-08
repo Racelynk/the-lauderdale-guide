@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -57,8 +58,15 @@
         <label class="filter-field">Area<select id="area-filter"><option value="all">All areas</option><option>Beachfront</option><option>Las Olas</option><option>Downtown</option><option>Flagler Village</option></select></label>
       </div>
       <div class="results-line"><span id="results-count" aria-live="polite">Loading places…</span><button id="clear-filters" class="clear-button" type="button">Clear filters</button></div>
-      <div class="place-grid" id="place-grid"></div>
-      <p class="directory-note">Listings marked “Area overview” are starting points, not personal endorsements. Firsthand recommendations will be clearly labeled after they have been visited and reviewed.</p>
+      <div class="directory-layout">
+        <div class="map-column">
+          <div class="map-heading"><div><strong>Explore the map</strong><span>Choose a pin to see a place</span></div><span class="map-key"><i></i> Listed places</span></div>
+          <div id="places-map" role="application" aria-label="Map of Fort Lauderdale places"></div>
+          <p class="map-attribution-note">Map data © OpenStreetMap contributors. Map tiles are provided by OpenStreetMap.</p>
+        </div>
+        <div class="listing-column"><div class="place-grid" id="place-grid"></div></div>
+      </div>
+      <p class="directory-note">Listings marked “Area overview” are starting points, not personal endorsements. Firsthand recommendations will be clearly labeled after they have been visited and reviewed. Map pins show approximate area locations for these initial guides.</p>
     </section>
 
     <section class="local-panel" id="about">
@@ -91,6 +99,7 @@
   </dialog>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-name">THE LAUDERDALE GUIDE</span><span class="brand-tag">YOUR PRACTICAL GUIDE TO FORT LAUDERDALE</span></a><span>Fort Lauderdale, Florida</span><span>© <span id="year"></span> The Lauderdale Guide</span></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="places.js"></script>
   <script src="script.js"></script>
 </body>

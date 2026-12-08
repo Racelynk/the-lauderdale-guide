@@ -17,6 +17,42 @@ const categoryField = document.getElementById('category-filter');
 const areaField = document.getElementById('area-filter');
 const count = document.getElementById('results-count');
 const dialog = document.getElementById('place-dialog');
+const mapElement = document.getElementById('places-map');
+let map = null;
+let markerLayer = null;
+let mapReady = false;
+
+function initializeMap() {
+  if (!mapElement || !window.L) {
+    if (mapElement) mapElement.innerHTML = '<p class=\"map-unavailable\">The map could not load. The place directory is still available below.</p>';
+    return;
+  }
+  map = L.map(mapElement, { scrollWheelZoom: false }).setView([26.1224, -80.1375], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap contributors</a>'
+  }).addTo(map);
+  markerLayer = L.layerGroup().addTo(map);
+  mapReady = true;
+  updateMapMarkers(places);
+  setTimeout(() => map.invalidateSize(), 100);
+}
+
+function updateMapMarkers(visiblePlaces) {
+  if (!mapReady || !markerLayer) return;
+  markerLayer.clearLayers();
+  const bounds = [];
+  visiblePlaces.forEach(place => {
+    if (typeof place.lat !== 'number' || typeof place.lng !== 'number') return;
+    const marker = L.marker([place.lat, place.lng]).addTo(markerLayer);
+    marker.bindTooltip(place.name, { direction: 'top', offset: [0, -12] });
+    marker.on('click', () => openPlace(place));
+    bounds.push([place.lat, place.lng]);
+  });
+  if (bounds.length > 1) map.fitBounds(bounds, { padding: [35, 35], maxZoom: 14 });
+  else if (bounds.length === 1) map.setView(bounds[0], 14);
+  else map.setView([26.1224, -80.1375], 12);
+}
 
 const categoryNames = {
   beaches: 'Beaches', 'eat-drink': 'Eat & drink',
@@ -59,6 +95,7 @@ function renderPlaces() {
     const empty = makeElement('div', 'empty-state');
     empty.append(makeElement('h3', '', 'No places match those filters yet.'), makeElement('p', '', 'Try another category or area. We are adding researched recommendations as the guide grows.'));
     grid.append(empty);
+    updateMapMarkers([]);
     return;
   }
 
@@ -69,12 +106,29 @@ function renderPlaces() {
     const heading = makeElement('h3', '', place.name);
     const description = makeElement('p', 'place-description', place.description);
     const status = makeElement('p', 'review-status', place.firsthandReviewed ? '✓ Firsthand recommendation' : 'Area overview · Not personally reviewed');
+    const actions = makeElement('div', 'place-card-actions');
     const button = makeElement('button', 'place-details', 'View details →');
     button.type = 'button';
     button.addEventListener('click', () => openPlace(place));
-    card.append(top, heading, description, status, button);
+    const mapButton = makeElement('button', 'place-map-link', 'Show on map');
+    mapButton.type = 'button';
+    mapButton.addEventListener('click', () => {
+      if (mapReady && typeof place.lat === 'number' && typeof place.lng === 'number') {
+        map.setView([place.lat, place.lng], 15);
+        markerLayer.eachLayer(marker => {
+          const point = marker.getLatLng();
+          if (point.lat === place.lat && point.lng === place.lng) marker.openTooltip();
+        });
+        mapElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name + ', Fort Lauderdale, Florida')}`, '_blank', 'noopener');
+      }
+    });
+    actions.append(button, mapButton);
+    card.append(top, heading, description, status, actions);
     grid.append(card);
   });
+  updateMapMarkers(filtered);
 }
 
 [searchField, categoryField, areaField].forEach(field => field.addEventListener('input', renderPlaces));
@@ -101,3 +155,4 @@ function runSearch() {
 document.getElementById('search-button').addEventListener('click', runSearch);
 homeSearch.addEventListener('keydown', event => { if (event.key === 'Enter') runSearch(); });
 renderPlaces();
+initializeMap();
