@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your practical guide to Fort Lauderdale. Find places to eat, explore, stay, and enjoy the city.">
+  <meta name="theme-color" content="#153B46">
+  <title>The Lauderdale Guide | Your practical guide to Fort Lauderdale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="The Lauderdale Guide home">
+      <span class="brand-name">THE LAUDERDALE GUIDE</span>
+      <span class="brand-tag">YOUR PRACTICAL GUIDE TO FORT LAUDERDALE</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#explore">Explore</a><a href="#directory">Places</a><a href="#guides">Local guides</a><a href="#tips">Plan your visit</a><a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">FORT LAUDERDALE, FLORIDA</p>
+        <h1>Make the most of<br>your time here.</h1>
+        <p class="hero-copy">A straightforward local guide to places worth visiting, things worth doing, and the details that make planning easier.</p>
+        <a class="button button-light" href="#directory">Explore Fort Lauderdale <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-note"><span class="sun-mark">✳</span><span>Local perspective.<br>Useful recommendations.</span></div>
+    </section>
+
+    <section class="search-strip" aria-label="Find recommendations">
+      <div><span class="eyebrow dark-eyebrow">START EXPLORING</span><h2>What are you looking for?</h2></div>
+      <label class="search-box"><span class="sr-only">Search the guide</span><input id="site-search" type="search" placeholder="Try beaches, brunch, nightlife..."><button id="search-button" aria-label="Search">→</button></label>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">THE CITY, MADE SIMPLE</p><h2>Explore Fort Lauderdale</h2></div><p class="section-intro">Find your kind of Lauderdale, whether you're here for a weekend or a little longer.</p></div>
+      <div class="category-grid">
+        <a class="category-card beach" href="#directory" data-jump-category="beaches"><span>01 / OUTDOORS</span><strong>Beaches</strong><small>Where to spend a day by the water</small></a>
+        <a class="category-card food" href="#directory" data-jump-category="eat-drink"><span>02 / FOOD & DRINK</span><strong>Eat & drink</strong><small>Restaurants, cafés, and local favorites</small></a>
+        <a class="category-card things" href="#directory" data-jump-category="things-to-do"><span>03 / EXPERIENCES</span><strong>Things to do</strong><small>Activities, sights, and experiences</small></a>
+        <a class="category-card night" href="#directory" data-jump-category="nightlife"><span>04 / AFTER DARK</span><strong>Nightlife</strong><small>Bars, music, and nights out</small></a>
+      </div>
+    </section>
+
+    <section class="section directory-section" id="directory">
+      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">FIND YOUR NEXT STOP</p><h2>Explore places</h2></div><p class="section-intro">Browse the first area guides. More individually reviewed restaurants, activities, and local spots will be added as they are researched.</p></div>
+      <div class="directory-controls">
+        <label class="filter-field">Search places<input id="directory-search" type="search" placeholder="Search by name or keyword"></label>
+        <label class="filter-field">Category<select id="category-filter"><option value="all">All categories</option><option value="beaches">Beaches</option><option value="eat-drink">Eat & drink</option><option value="things-to-do">Things to do</option><option value="nightlife">Nightlife</option></select></label>
+        <label class="filter-field">Area<select id="area-filter"><option value="all">All areas</option><option>Beachfront</option><option>Las Olas</option><option>Downtown</option><option>Flagler Village</option></select></label>
+      </div>
+      <div class="results-line"><span id="results-count" aria-live="polite">Loading places…</span><button id="clear-filters" class="clear-button" type="button">Clear filters</button></div>
+      <div class="place-grid" id="place-grid"></div>
+      <p class="directory-note">Listings marked “Area overview” are starting points, not personal endorsements. Firsthand recommendations will be clearly labeled after they have been visited and reviewed.</p>
+    </section>
+
+    <section class="local-panel" id="about">
+      <div class="local-art"><div class="art-circle"></div><span>954<br>FLORIDA</span></div>
+      <div class="local-copy"><p class="eyebrow">A MORE USEFUL KIND OF TRAVEL GUIDE</p><h2>Know before<br>you go.</h2><p>This guide is being built around practical details and honest recommendations, with a local point of view. Places personally visited will be identified clearly, so you know what comes from firsthand experience.</p><a class="text-link" href="#guides">How we make recommendations <span>→</span></a></div>
+    </section>
+
+    <section class="section guides" id="guides">
+      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">GOOD TO KNOW</p><h2>Local guides</h2></div><p class="section-intro">Helpful starting points for planning your time in the city.</p></div>
+      <div class="guide-grid">
+        <article class="guide-card"><div class="guide-number">GUIDE 01</div><h3>Getting around Fort Lauderdale</h3><p>Understand the main areas, transportation options, and what to plan ahead for.</p><span class="coming">COMING SOON</span></article>
+        <article class="guide-card"><div class="guide-number">GUIDE 02</div><h3>Choosing where to stay</h3><p>A practical look at the areas visitors should consider before booking.</p><span class="coming">COMING SOON</span></article>
+        <article class="guide-card"><div class="guide-number">GUIDE 03</div><h3>Plan a weekend in Lauderdale</h3><p>A simple itinerary to help make the most of a short visit.</p><span class="coming">COMING SOON</span></article>
+      </div>
+    </section>
+
+    <section class="visit-band" id="tips"><p class="eyebrow">YOUR TRIP STARTS HERE</p><h2>Less guesswork.<br>Better plans.</h2><p>We're building a guide that makes exploring Fort Lauderdale easier.</p><a class="button button-outline" href="mailto:hello@thelauderdaleguide.com?subject=The%20Lauderdale%20Guide">Get in touch</a></section>
+  </main>
+
+  <dialog class="place-dialog" id="place-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="dialog-close" aria-label="Close details">×</button>
+    <p class="eyebrow dark-eyebrow" id="dialog-kind"></p>
+    <h2 id="dialog-title"></h2>
+    <p class="dialog-meta" id="dialog-meta"></p>
+    <p id="dialog-description"></p>
+    <div class="dialog-detail"><strong>Why consider it</strong><span id="dialog-why"></span></div>
+    <div class="dialog-detail"><strong>Practical note</strong><span id="dialog-tip"></span></div>
+    <p class="dialog-disclaimer" id="dialog-disclaimer"></p>
+    <a class="button button-outline" id="dialog-map" target="_blank" rel="noopener">View on map ↗</a>
+  </dialog>
+
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-name">THE LAUDERDALE GUIDE</span><span class="brand-tag">YOUR PRACTICAL GUIDE TO FORT LAUDERDALE</span></a><span>Fort Lauderdale, Florida</span><span>© <span id="year"></span> The Lauderdale Guide</span></footer>
+  <script src="places.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
