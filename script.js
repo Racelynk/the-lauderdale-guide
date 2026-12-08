@@ -55,8 +55,8 @@ function updateMapMarkers(visiblePlaces) {
 }
 
 const categoryNames = {
-  beaches: 'Beaches', 'eat-drink': 'Eat & drink',
-  'things-to-do': 'Things to do', nightlife: 'Nightlife'
+  beaches: 'Beaches', 'eat-drink': 'Restaurants & cafés',
+  'things-to-do': 'Things to do', nightlife: 'Nightlife', hotels: 'Hotels', shopping: 'Shopping'
 };
 
 function makeElement(tag, className, text) {
@@ -71,12 +71,16 @@ function openPlace(place) {
   document.getElementById('dialog-title').textContent = place.name;
   document.getElementById('dialog-meta').textContent = `${categoryNames[place.category] || 'Explore'} · ${place.area}`;
   document.getElementById('dialog-description').textContent = place.description;
+  document.getElementById('dialog-address').textContent = place.address || 'Fort Lauderdale, Florida';
+  const websiteLink = document.getElementById('dialog-website');
+  if (place.website) { websiteLink.href = place.website; websiteLink.hidden = false; }
+  else { websiteLink.hidden = true; websiteLink.removeAttribute('href'); }
   document.getElementById('dialog-why').textContent = place.whyGo;
   document.getElementById('dialog-tip').textContent = place.practicalTip;
   document.getElementById('dialog-disclaimer').textContent = place.firsthandReviewed
     ? 'Firsthand recommendation: personally visited and reviewed.'
-    : 'Not marked as a firsthand recommendation. Details should be checked before your visit.';
-  document.getElementById('dialog-map').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name + ', Fort Lauderdale, Florida')}`;
+    : (place.editorPick ? 'Guide shortlist · editorial selection, not a firsthand review.' : 'Directory listing · not personally reviewed. Check details before visiting.');
+  document.getElementById('dialog-map').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address && place.address !== 'Fort Lauderdale, FL, USA' ? place.name + ', ' + place.address : place.name + ', Fort Lauderdale, Florida')}`;
   dialog.showModal();
 }
 
@@ -85,7 +89,7 @@ function renderPlaces() {
   const category = categoryField.value;
   const area = areaField.value;
   const filtered = places.filter(place => {
-    const matchesQuery = !query || [place.name, place.description, place.area, place.category].join(' ').toLowerCase().includes(query);
+    const matchesQuery = !query || [place.name, place.description, place.area, place.category, place.address].join(' ').toLowerCase().includes(query);
     return matchesQuery && (category === 'all' || place.category === category) && (area === 'all' || place.area === area);
   });
   grid.replaceChildren();
@@ -105,7 +109,7 @@ function renderPlaces() {
     top.append(makeElement('span', 'place-type', place.kind), makeElement('span', 'place-area', place.area));
     const heading = makeElement('h3', '', place.name);
     const description = makeElement('p', 'place-description', place.description);
-    const status = makeElement('p', 'review-status', place.firsthandReviewed ? '✓ Firsthand recommendation' : 'Area overview · Not personally reviewed');
+    const status = makeElement('p', 'review-status', place.firsthandReviewed ? '✓ Firsthand recommendation' : (place.editorPick ? 'Guide shortlist · Not personally reviewed' : 'Directory listing · Not personally reviewed'));
     const actions = makeElement('div', 'place-card-actions');
     const button = makeElement('button', 'place-details', 'View details →');
     button.type = 'button';
@@ -121,7 +125,7 @@ function renderPlaces() {
         });
         mapElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
-        window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name + ', Fort Lauderdale, Florida')}`, '_blank', 'noopener');
+        window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address && place.address !== 'Fort Lauderdale, FL, USA' ? place.name + ', ' + place.address : place.name + ', Fort Lauderdale, Florida')}`, '_blank', 'noopener');
       }
     });
     actions.append(button, mapButton);

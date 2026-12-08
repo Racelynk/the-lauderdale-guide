@@ -47,15 +47,17 @@
         <a class="category-card food" href="#directory" data-jump-category="eat-drink"><span>02 / FOOD & DRINK</span><strong>Eat & drink</strong><small>Restaurants, cafés, and local favorites</small></a>
         <a class="category-card things" href="#directory" data-jump-category="things-to-do"><span>03 / EXPERIENCES</span><strong>Things to do</strong><small>Activities, sights, and experiences</small></a>
         <a class="category-card night" href="#directory" data-jump-category="nightlife"><span>04 / AFTER DARK</span><strong>Nightlife</strong><small>Bars, music, and nights out</small></a>
+        <a class="category-card things" href="#directory" data-jump-category="hotels"><span>05 / WHERE TO STAY</span><strong>Hotels</strong><small>Places to stay around the city</small></a>
+        <a class="category-card food" href="#directory" data-jump-category="shopping"><span>06 / SHOP LOCAL</span><strong>Shopping</strong><small>Boutiques, malls, and districts</small></a>
       </div>
     </section>
 
     <section class="section directory-section" id="directory">
-      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">FIND YOUR NEXT STOP</p><h2>Explore places</h2></div><p class="section-intro">Browse the first area guides. More individually reviewed restaurants, activities, and local spots will be added as they are researched.</p></div>
+      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">FIND YOUR NEXT STOP</p><h2>Explore places</h2></div><p class="section-intro">Browse a growing directory of local businesses, public places, and visitor essentials. Listings are researched, while firsthand recommendations are labeled separately.</p></div>
       <div class="directory-controls">
         <label class="filter-field">Search places<input id="directory-search" type="search" placeholder="Search by name or keyword"></label>
-        <label class="filter-field">Category<select id="category-filter"><option value="all">All categories</option><option value="beaches">Beaches</option><option value="eat-drink">Eat & drink</option><option value="things-to-do">Things to do</option><option value="nightlife">Nightlife</option></select></label>
-        <label class="filter-field">Area<select id="area-filter"><option value="all">All areas</option><option>Beachfront</option><option>Las Olas</option><option>Downtown</option><option>Flagler Village</option></select></label>
+        <label class="filter-field">Category<select id="category-filter"><option value="all">All categories</option><option value="beaches">Beaches</option><option value="eat-drink">Restaurants &amp; cafés</option><option value="things-to-do">Things to do</option><option value="nightlife">Nightlife</option><option value="hotels">Hotels</option><option value="shopping">Shopping</option></select></label>
+        <label class="filter-field">Area<select id="area-filter"><option value="all">All areas</option><option>Beachfront</option><option>Las Olas</option><option>Downtown</option><option>Flagler Village</option><option>North Beach</option><option>Harbordale</option><option>Coral Ridge</option><option>Intracoastal</option><option>Airport / State Road 84</option></select></label>
       </div>
       <div class="results-line"><span id="results-count" aria-live="polite">Loading places…</span><button id="clear-filters" class="clear-button" type="button">Clear filters</button></div>
       <div class="directory-layout">
@@ -66,7 +68,7 @@
         </div>
         <div class="listing-column"><div class="place-grid" id="place-grid"></div></div>
       </div>
-      <p class="directory-note">Listings marked “Area overview” are starting points, not personal endorsements. Firsthand recommendations will be clearly labeled after they have been visited and reviewed. Map pins show approximate area locations for these initial guides.</p>
+      <p class="directory-note">Directory listings are researched starting points, not personal endorsements. “Guide shortlist” identifies editorial selections and does not mean the owner has personally visited them. Firsthand recommendations will only appear after a personal visit and review. Map pins are approximate locations; verify details with each venue before visiting.</p>
     </section>
 
     <section class="local-panel" id="about">
@@ -91,11 +93,13 @@
     <p class="eyebrow dark-eyebrow" id="dialog-kind"></p>
     <h2 id="dialog-title"></h2>
     <p class="dialog-meta" id="dialog-meta"></p>
+    <p class="dialog-address" id="dialog-address"></p>
     <p id="dialog-description"></p>
     <div class="dialog-detail"><strong>Why consider it</strong><span id="dialog-why"></span></div>
     <div class="dialog-detail"><strong>Practical note</strong><span id="dialog-tip"></span></div>
     <p class="dialog-disclaimer" id="dialog-disclaimer"></p>
     <a class="button button-outline" id="dialog-map" target="_blank" rel="noopener">View on map ↗</a>
+    <a class="text-link" id="dialog-website" target="_blank" rel="noopener" hidden>Official website ↗</a>
   </dialog>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-name">THE LAUDERDALE GUIDE</span><span class="brand-tag">YOUR PRACTICAL GUIDE TO FORT LAUDERDALE</span></a><span>Fort Lauderdale, Florida</span><span>© <span id="year"></span> The Lauderdale Guide</span></footer>

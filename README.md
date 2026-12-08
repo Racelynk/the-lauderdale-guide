@@ -63,3 +63,21 @@ Before launch, verify business names, locations, current hours, pricing, accessi
 7. Wait for the GitHub Pages deployment to finish successfully. Refresh the live site with **Ctrl + Shift + R**.
 
 Upload the contents of the project folder, not the outer ZIP file and not an extra enclosing folder. The `index.html` file must remain at the repository root.
+
+
+## Stage 4 — hybrid business directory
+The directory now includes researched listings across restaurants & cafés, beaches, things to do, nightlife, hotels, and shopping. The `editorPick` field marks an editorial shortlist selection; it is not a claim of personal experience. Keep `firsthandReviewed` set to `false` unless the site owner has personally visited and reviewed the place.
+
+Each entry in `places.js` can include `address`, `website`, `lat`, and `lng`. Map pins use approximate coordinates. The site creates a Google Maps search link from the place name; the official website link is shown when one is supplied. Recheck addresses, official URLs, hours, pricing, access, and venue status regularly. This is a curated starter directory, not a guarantee that every detail is current.
+
+## Update the directory
+1. Open `places.js` in the GitHub repository.
+2. Edit the `window.GUIDE_PLACES` array.
+3. Keep every `id` unique.
+4. Use `status: "published"` to show a listing and `status: "draft"` to hide it.
+5. Only set `firsthandReviewed: true` after a genuine personal visit and review.
+6. Commit the changes; GitHub Pages will redeploy automatically.
+
+
+## Research references for the starter directory
+The initial directory was assembled from business listing records and official destination/venue resources, including [Visit Lauderdale](https://www.visitlauderdale.com/), [Visit Florida](https://www.visitflorida.com/places-to-go/southeast/fort-lauderdale/), the [City of Fort Lauderdale](https://www.fortlauderdale.gov/), and the linked official venue websites where available. Links are included only where an official destination could be identified; otherwise visitors can use the map search link. This is not a paid or sponsored directory. Confirm all details directly with each venue.
