@@ -81,3 +81,27 @@ Each entry in `places.js` can include `address`, `website`, `lat`, and `lng`. Ma
 
 ## Research references for the starter directory
 The initial directory was assembled from business listing records and official destination/venue resources, including [Visit Lauderdale](https://www.visitlauderdale.com/), [Visit Florida](https://www.visitflorida.com/places-to-go/southeast/fort-lauderdale/), the [City of Fort Lauderdale](https://www.fortlauderdale.gov/), and the linked official venue websites where available. Links are included only where an official destination could be identified; otherwise visitors can use the map search link. This is not a paid or sponsored directory. Confirm all details directly with each venue.
+
+
+## Stage 5 — restaurant profiles
+The six restaurant listings now have a restaurant profile layout with a photo, cuisine type, price level/range, a researched Guide overview, and a separate space reserved for a firsthand review. The researched overviews are editorial summaries of public information and are not personal endorsements or claims that the site owner has visited the restaurants. The firsthand-review section stays explicit that no personal review has been added yet.
+
+Restaurant profiles added:
+- Shooters Waterfront — seafood and contemporary American; published OpenTable range about $31–$50 per person.
+- 15th Street Fisheries — seafood and American; moderate price level.
+- Café Bastille — French-inspired breakfast and brunch; moderate price level. The restaurant states that a 20% service charge is added to checks.
+- El Camino — Mexican; moderate price level.
+- Southport Raw Bar — seafood/raw bar; OpenTable lists $30 and under per person.
+- Lester's Diner — American diner and Greek specialties; moderate price level.
+
+The photo URL, descriptive alt text, source credit, and source page are stored in each restaurant's `photos` array in `places.js`. Photos are loaded from external source websites, so they require an internet connection. Publicly viewable photos are not automatically licensed for reuse. Before monetizing or running paid promotions, obtain written permission or replace each photo with images you own or have licensed for commercial use. The Lester's image currently points to a Yelp-hosted photo and especially needs permission or replacement before commercial use.
+
+### Adding a firsthand review
+For a restaurant you have personally visited, update its entry in `places.js`:
+- Set `firsthandReviewed` to `true` only after you have visited.
+- Replace the empty `firsthandReview` value with your own honest review.
+- Update `firsthandReviewStatus` to something like `Personally visited — Month Year`.
+- Keep the `guideReview` field separate; it is the researched editorial overview.
+
+### Adding more restaurant photos
+Each restaurant's `photos` value is an array. Add another object with `url`, `alt`, `credit`, and `source` to create a larger gallery later. Use photos you own or have permission to publish.

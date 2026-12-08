@@ -1,8 +1,8 @@
 /*
   DIRECTORY DATA FOR THE LAUDERDALE GUIDE
   Set firsthandReviewed: true only after the owner personally visits and reviews a place.
-  editorPick means an editorial shortlist selection, not a firsthand endorsement.
-  Verify addresses, links, prices, hours, and access before publishing updates.
+  Guide overviews are editorial summaries, not firsthand reviews.
+  Photo sources and credits are recorded per listing. Confirm commercial image-use permission before monetizing.
 */
 window.GUIDE_PLACES = [
   {
@@ -20,7 +20,25 @@ window.GUIDE_PLACES = [
     "editorPick": true,
     "address": "3033 NE 32nd Ave, Fort Lauderdale, FL 33308",
     "website": "https://www.shooterswaterfront.com/",
-    "status": "published"
+    "status": "published",
+    "photos": [
+      {
+        "url": "https://symphony.cdn.tambourine.com/shooters-waterfront-redesign/media/shooterswaterfront-about-gallery-04-6706eebf8c7d9.jpg",
+        "alt": "Outdoor patio at Shooters Waterfront beside the Intracoastal",
+        "credit": "Shooters Waterfront official gallery",
+        "source": "https://www.shooterswaterfront.com/gallery/"
+      }
+    ],
+    "cuisine": "Seafood and contemporary American",
+    "priceLevel": "$$$",
+    "priceRange": "About $31–$50 per person, before tax and tip (published OpenTable range). Prices can change.",
+    "guideReview": "Shooters Waterfront is a scenic choice for visitors who want a meal beside the Intracoastal. Its outdoor seating, dockside atmosphere, seafood menu, and weekend brunch make the setting a major part of the experience. Expect a lively scene and plan for waterfront dining to cost more than a casual neighborhood meal.",
+    "menu": "https://www.shooterswaterfront.com/",
+    "reviewSource": "https://www.opentable.com/shooters-waterfront",
+    "firsthandReview": "",
+    "firsthandReviewStatus": "Not personally reviewed yet",
+    "reviewType": "Guide overview based on public information",
+    "photoNote": "Photo shown from the credited source. Confirm image-use permission before commercial promotion."
   },
   {
     "id": "15th-street-fisheries",
@@ -37,7 +55,25 @@ window.GUIDE_PLACES = [
     "editorPick": true,
     "address": "1900 SE 15th St, Fort Lauderdale, FL 33316",
     "website": "https://www.15streetfisheries.com/",
-    "status": "published"
+    "status": "published",
+    "photos": [
+      {
+        "url": "https://static.wixstatic.com/media/45f420_a1ed68c0e79b4fb083fdcc451e73cfc4~mv2_d_1333_1333_s_2.jpg/v1/crop/x_0%2Cy_57%2Cw_1333%2Ch_1219/fill/w_493%2Ch_451%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01/UpstairsDinner03.jpg",
+        "alt": "Upstairs dining room overlooking yachts at 15th Street Fisheries",
+        "credit": "15th Street Fisheries official website",
+        "source": "https://www.15streetfisheries.com/upstairs-dinner"
+      }
+    ],
+    "cuisine": "Seafood and American",
+    "priceLevel": "$$",
+    "priceRange": "Moderate; prices vary by dish and dining area",
+    "guideReview": "15th Street Fisheries combines a working marina setting with two distinct ways to dine. The downstairs Dockside area is casual and walk-in friendly, while the upstairs dining room offers a more traditional dinner setting with water views. Visitors also come for the passing boats and the tarpon gathered around the docks.",
+    "menu": "https://www.15streetfisheries.com/",
+    "reviewSource": "https://www.15streetfisheries.com/",
+    "firsthandReview": "",
+    "firsthandReviewStatus": "Not personally reviewed yet",
+    "reviewType": "Guide overview based on public information",
+    "photoNote": "Photo shown from the credited source. Confirm image-use permission before commercial promotion."
   },
   {
     "id": "cafe-bastille",
@@ -54,7 +90,25 @@ window.GUIDE_PLACES = [
     "editorPick": false,
     "address": "704 SE 1st St, Fort Lauderdale, FL 33301",
     "website": "https://www.cafebastilledowntown.com/",
-    "status": "published"
+    "status": "published",
+    "photos": [
+      {
+        "url": "https://static.wixstatic.com/media/83935c_39164716c89f41fdbe167d228789b2e4~mv2.webp/v1/fill/w_980%2Ch_1470%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/83935c_39164716c89f41fdbe167d228789b2e4~mv2.webp",
+        "alt": "French toast brunch plate at Café Bastille",
+        "credit": "Café Bastille official website",
+        "source": "https://www.cafebastilledowntown.com/"
+      }
+    ],
+    "cuisine": "French-inspired breakfast and brunch",
+    "priceLevel": "$$",
+    "priceRange": "Moderate; check the current menu before visiting",
+    "guideReview": "Café Bastille is a downtown breakfast and brunch option with French-inspired dishes, pastries, specialty coffees, and colorful brunch plates. Its Fort Lauderdale location is listed at 704 SE 1st Street. The restaurant states that a 20% service charge is added to all checks, so factor that into your budget.",
+    "menu": "https://www.cafebastilledowntown.com/",
+    "reviewSource": "https://www.cafebastilledowntown.com/",
+    "firsthandReview": "",
+    "firsthandReviewStatus": "Not personally reviewed yet",
+    "reviewType": "Guide overview based on public information",
+    "photoNote": "Photo shown from the credited source. Confirm image-use permission before commercial promotion."
   },
   {
     "id": "el-camino",
@@ -71,7 +125,25 @@ window.GUIDE_PLACES = [
     "editorPick": false,
     "address": "817 E Las Olas Blvd, Fort Lauderdale, FL 33301",
     "website": null,
-    "status": "published"
+    "status": "published",
+    "photos": [
+      {
+        "url": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/ftlauderdale/El-Camino-Las-Olas-27-79e7dba15056b3a_79eae58b-5056-b3a8-49ded6e530bd6e74.jpg",
+        "alt": "Outdoor patio at El Camino on Las Olas Boulevard",
+        "credit": "Visit Lauderdale",
+        "source": "https://www.visitlauderdale.com/listing/el-camino-mezcal-%26-tequila-bar/11026/"
+      }
+    ],
+    "cuisine": "Mexican",
+    "priceLevel": "$$",
+    "priceRange": "Moderate; check the current menu for item prices",
+    "guideReview": "El Camino is a lively Las Olas restaurant focused on Mexican dishes, tacos, shareable starters, and tequila- and mezcal-based drinks. It suits visitors looking for an energetic meal or group outing. The atmosphere can be loud during busy periods, so it may be a better fit for a social night out than a quiet dinner.",
+    "menu": "https://www.elcaminoftlauderdale.com/",
+    "reviewSource": "https://www.opentable.com/r/el-camino-fort-lauderdale",
+    "firsthandReview": "",
+    "firsthandReviewStatus": "Not personally reviewed yet",
+    "reviewType": "Guide overview based on public information",
+    "photoNote": "Photo shown from the credited source. Confirm image-use permission before commercial promotion."
   },
   {
     "id": "southport-raw-bar",
@@ -88,7 +160,25 @@ window.GUIDE_PLACES = [
     "editorPick": true,
     "address": "1536 Cordova Rd, Fort Lauderdale, FL 33316",
     "website": null,
-    "status": "published"
+    "status": "published",
+    "photos": [
+      {
+        "url": "https://res.cloudinary.com/simpleview/image/upload/v1622871225/clients/visitflorida/SOUTHPORT_RAW_BAR_jpg_1020_640_f4062e38-54ea-4bfd-9a1a-788b2a90c2d9.imagerendition.jpg",
+        "alt": "Southport Raw Bar's waterfront patio and dock",
+        "credit": "VISIT FLORIDA",
+        "source": "https://www.visitflorida.com/ideas-de-viaje-es/articulo/que-hacer-restaurantes-de-la-florida-con-una-buena-vista/"
+      }
+    ],
+    "cuisine": "Seafood and raw bar",
+    "priceLevel": "$$",
+    "priceRange": "$30 and under per person (published OpenTable range)",
+    "guideReview": "Southport Raw Bar is a casual, old-Florida seafood stop with a waterfront patio, raw bar, fried seafood, and live music. It is more relaxed than a formal seafood restaurant and is a good option for visitors who want to eat beside the water. Outdoor seating is a major draw, so expect it to be popular at busy times.",
+    "menu": "https://www.southportrawbar.com/",
+    "reviewSource": "https://www.opentable.com/r/southport-raw-bar-fort-lauderdale",
+    "firsthandReview": "",
+    "firsthandReviewStatus": "Not personally reviewed yet",
+    "reviewType": "Guide overview based on public information",
+    "photoNote": "Photo shown from the credited source. Confirm image-use permission before commercial promotion."
   },
   {
     "id": "lesters-diner",
@@ -105,7 +195,25 @@ window.GUIDE_PLACES = [
     "editorPick": false,
     "address": "250 W State Rd 84, Fort Lauderdale, FL 33315",
     "website": "https://lestersdiner.com/",
-    "status": "published"
+    "status": "published",
+    "photos": [
+      {
+        "url": "https://s3-media0.fl.yelpcdn.com/bphoto/bnJIVwFQ9_11gX-D5BqKgQ/l.jpg",
+        "alt": "Pancakes and breakfast plate at Lester's Diner",
+        "credit": "Yelp photo listing",
+        "source": "https://www.yelp.com/biz/lesters-diner-fort-lauderdale"
+      }
+    ],
+    "cuisine": "American diner and Greek specialties",
+    "priceLevel": "$$",
+    "priceRange": "Moderate; breakfast combos and all-day diner meals",
+    "guideReview": "Lester's Diner is a classic Fort Lauderdale diner known for all-day breakfast, a broad comfort-food menu, and a retro atmosphere. The Fort Lauderdale location is listed as open 24 hours, making it a practical stop for early flights, late arrivals, and anyone looking for a familiar meal outside standard dining hours.",
+    "menu": "https://lestersdiner.com/menu-classic/",
+    "reviewSource": "https://lestersdiner.com/about-us/",
+    "firsthandReview": "",
+    "firsthandReviewStatus": "Not personally reviewed yet",
+    "reviewType": "Guide overview based on public information",
+    "photoNote": "Photo shown from the credited source. Confirm image-use permission before commercial promotion."
   },
   {
     "id": "las-olas-beach",

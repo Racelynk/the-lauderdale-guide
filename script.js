@@ -71,6 +71,34 @@ function openPlace(place) {
   document.getElementById('dialog-title').textContent = place.name;
   document.getElementById('dialog-meta').textContent = `${categoryNames[place.category] || 'Explore'} · ${place.area}`;
   document.getElementById('dialog-description').textContent = place.description;
+  const isRestaurant = place.category === 'eat-drink' && Boolean(place.guideReview);
+  const photoWrap = document.getElementById('dialog-photo-wrap');
+  const photo = document.getElementById('dialog-photo');
+  const restaurantFacts = document.getElementById('dialog-restaurant-facts');
+  const guideReview = document.getElementById('dialog-guide-review');
+  const firsthandReview = document.getElementById('dialog-firsthand-review');
+  photoWrap.hidden = !(isRestaurant && place.photos && place.photos.length);
+  if (!photoWrap.hidden) {
+    photo.src = place.photos[0].url;
+    photo.alt = place.photos[0].alt || `${place.name} restaurant photo`;
+    document.getElementById('dialog-photo-credit').textContent = `Photo: ${place.photos[0].credit || 'Source'} · See source`;
+    document.getElementById('dialog-photo-credit').onclick = () => window.open(place.photos[0].source, '_blank', 'noopener');
+  } else { photo.removeAttribute('src'); }
+  restaurantFacts.hidden = !isRestaurant;
+  if (isRestaurant) {
+    document.getElementById('dialog-cuisine').textContent = place.cuisine || 'Restaurant';
+    document.getElementById('dialog-price').textContent = `${place.priceLevel || ''} · ${place.priceRange || 'Check current menu'}`;
+  }
+  guideReview.hidden = !isRestaurant;
+  if (isRestaurant) {
+    document.getElementById('dialog-guide-review-text').textContent = place.guideReview;
+    const sourceLink = document.getElementById('dialog-review-source');
+    sourceLink.href = place.reviewSource || place.website || '#';
+  }
+  firsthandReview.hidden = !isRestaurant;
+  if (isRestaurant) {
+    document.getElementById('dialog-firsthand-review-text').textContent = place.firsthandReview || 'The Lauderdale Guide has not personally reviewed this restaurant yet. This section will be updated after a firsthand visit.';
+  }
   document.getElementById('dialog-address').textContent = place.address || 'Fort Lauderdale, Florida';
   const websiteLink = document.getElementById('dialog-website');
   if (place.website) { websiteLink.href = place.website; websiteLink.hidden = false; }
@@ -107,9 +135,22 @@ function renderPlaces() {
     const card = makeElement('article', 'place-card');
     const top = makeElement('div', 'place-card-top');
     top.append(makeElement('span', 'place-type', place.kind), makeElement('span', 'place-area', place.area));
+    card.append(top);
+    if (place.category === 'eat-drink' && place.photos && place.photos.length) {
+      const image = makeElement('img', 'place-card-photo');
+      image.src = place.photos[0].url;
+      image.alt = place.photos[0].alt || `${place.name} restaurant photo`;
+      image.loading = 'lazy';
+      image.onerror = () => { image.replaceWith(makeElement('div', 'place-card-photo photo-fallback', 'Restaurant photo unavailable')); };
+      card.append(image);
+    }
     const heading = makeElement('h3', '', place.name);
+    card.append(heading);
+    if (place.category === 'eat-drink' && place.priceLevel) {
+      card.append(makeElement('p', 'place-price', `${place.priceLevel} · ${place.priceRange || 'Check menu for current prices'}`));
+    }
     const description = makeElement('p', 'place-description', place.description);
-    const status = makeElement('p', 'review-status', place.firsthandReviewed ? '✓ Firsthand recommendation' : (place.editorPick ? 'Guide shortlist · Not personally reviewed' : 'Directory listing · Not personally reviewed'));
+    const status = makeElement('p', 'review-status', place.category === 'eat-drink' && place.guideReview ? 'Guide overview · No firsthand review yet' : (place.firsthandReviewed ? '✓ Firsthand recommendation' : (place.editorPick ? 'Guide shortlist · Not personally reviewed' : 'Directory listing · Not personally reviewed')));
     const actions = makeElement('div', 'place-card-actions');
     const button = makeElement('button', 'place-details', 'View details →');
     button.type = 'button';
@@ -129,7 +170,7 @@ function renderPlaces() {
       }
     });
     actions.append(button, mapButton);
-    card.append(top, heading, description, status, actions);
+    card.append(description, status, actions);
     grid.append(card);
   });
   updateMapMarkers(filtered);

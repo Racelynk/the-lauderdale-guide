@@ -38,3 +38,20 @@
 .leaflet-tooltip{font:600 11px var(--sans);border:0;box-shadow:0 2px 12px rgba(0,0,0,.15)}
 @media(max-width:1050px){.directory-layout{grid-template-columns:1fr}.map-column{position:relative;top:auto}#places-map{height:390px}.listing-column .place-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){#places-map{height:330px}.listing-column .place-grid{grid-template-columns:1fr}.map-heading{align-items:flex-start;flex-direction:column}.place-card{min-height:220px}}
+
+
+/* Stage 5 — restaurant photos, price ranges, and two-part reviews */
+.place-card-photo{display:block;width:calc(100% + 36px);height:158px;object-fit:cover;margin:16px -18px 4px;background:#e7eeeb}
+.photo-fallback{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px}
+.place-price{font-size:10px;line-height:1.5;color:var(--ocean);font-weight:700;margin:0 0 5px}
+.place-dialog{max-height:88vh;overflow:auto}
+.dialog-photo-wrap{margin:18px 0 12px}
+.dialog-photo{display:block;width:100%;max-height:300px;object-fit:cover;background:#e7eeeb}
+.photo-credit{font-size:9px;color:var(--muted);margin:6px 0 0;text-decoration:underline;cursor:pointer}
+.restaurant-facts{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e7e2d9;border-bottom:1px solid #e7e2d9;font-size:11px;line-height:1.5;color:var(--muted)}
+.restaurant-facts strong{color:var(--ocean);text-align:right}
+.restaurant-review,.firsthand-review{padding:16px 0;border-bottom:1px solid #e7e2d9}
+.restaurant-review>p:not(.review-kicker),.firsthand-review>p:not(.review-kicker){font-size:12px;line-height:1.8;color:var(--muted);margin:7px 0}
+.review-kicker{font-size:9px;letter-spacing:.13em;font-weight:700;color:var(--glass);margin:0}
+.dialog-disclaimer{margin:15px 0}
+@media(max-width:520px){.place-card-photo{width:calc(100% + 36px);height:185px}.restaurant-facts{flex-direction:column}.restaurant-facts strong{text-align:left}}
